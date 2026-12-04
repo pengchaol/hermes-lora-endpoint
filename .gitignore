@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Hermes runtime state (created at runtime, never commit)
+state.json
+logs/
+*.log
+
+# Model weights / adapters (large, not source)
+*.gguf
+*.bin
+models/
+adapters/
