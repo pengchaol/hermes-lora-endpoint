@@ -1,5 +1,0 @@
-name: qwen-hermes-lora
-version: "1.1"
-provides_hooks:
-  - pre_api_request
-description: Lazy-starts the Qwen3.8-27B Hermes LoRA endpoint (127.0.0.1:18435) on first use for the qwen-hermes provider — hidden server, ~20s load, auto-stop after 15 min idle, /lora in-chat status/control.

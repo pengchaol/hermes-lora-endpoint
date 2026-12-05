@@ -1,0 +1,68 @@
+name: lora-endpoint
+version: "1.2"
+provides_hooks:
+  - pre_api_request
+description: >-
+  Lazy-starts a configurable llama.cpp endpoint for ANY base GGUF + ANY LoRA
+  adapter (default: Qwen3.8-27B Hermes LoRA on 127.0.0.1:18435). Hidden server
+  starts on the first request for the configured model alias, auto-stops after
+  idle to release VRAM, recovers from crashes, adopts orphaned servers.
+  /lora in chat for status/control. Every setting below is editable here and
+  defaults reproduce the original Qwen3.8-27B Hermes setup exactly.
+config_schema:
+  model_name:
+    type: str
+    default: qwen3.8-hermes
+    label: Model alias
+    description: >-
+      Alias served via llama-server --alias. Incoming requests whose model name
+      contains this string (case-insensitive) lazily start the endpoint.
+  base_model:
+    type: str
+    default: Qwen3.8-27B-UD-Q4_K_M.gguf
+    label: Base model (GGUF)
+    description: >-
+      Base model file. Relative paths resolve under the Hermes models/
+      directory; absolute paths are used as-is. Any GGUF llama-server can load.
+  adapter:
+    type: str
+    default: adapters/Qwen3.8-27B-hermes-lora-F16.gguf
+    label: LoRA adapter (GGUF)
+    description: >-
+      LoRA adapter file (same path rules as the base model). Leave empty to
+      serve the base model WITHOUT a LoRA.
+  host:
+    type: str
+    default: 127.0.0.1
+    label: Host
+    description: Address the endpoint binds to.
+  port:
+    type: int
+    default: 18435
+    label: Port
+    description: Port the endpoint listens on.
+  context_length:
+    type: int
+    default: 262144
+    label: Context length
+    description: Context window passed to llama-server (-c).
+  cache_ram:
+    type: int
+    default: 65536
+    label: Cache RAM (MiB)
+    description: Prompt-cache pool size in MiB (--cache-ram).
+  idle_timeout_minutes:
+    type: int
+    default: 15
+    label: Idle timeout (minutes)
+    description: >-
+      Stop the server and release its VRAM after this many minutes without
+      requests to the endpoint.
+  spawn_args:
+    type: list
+    default: []
+    label: Extra server args
+    description: >-
+      Extra llama-server flags appended to the spawn command, e.g.
+      ["--cache-type-k", "q4_0"] or ["--seed", "42"]. Later flags override
+      earlier ones (including the built-in q8_0 KV-cache defaults).
